@@ -1,30 +1,21 @@
-# ShownSaves — Personal Money Planner
+# ShownSaves — Independent Money Planner
 
-An independently written personal finance tracker with ShownSaves branding.
+An independently written personal finance planner with original ShownSaves branding and code.
 
 ## Features
-- Dashboard with total balance, monthly income, expenses and savings
-- Add, edit, delete, search and filter transactions
-- Monthly category budgets with progress indicators
-- Savings goals and progress tracking
-- Spending category overview
-- Currency preference: INR, USD, EUR, GBP and AED
-- JSON backup/restore and CSV transaction export
-- Responsive mobile-friendly interface
-- Installable Progressive Web App (PWA) with basic offline caching
+- Welcome and three-step setup (currency, name, optional starting monthly income)
+- Overview with available balance, monthly income, expenses and net savings
+- Add, edit, delete, search and filter income/expense entries
+- Monthly category budgets with progress
+- Savings goals and add-to-goal tracking
+- Spending category and month-by-month insights
+- INR, USD, EUR, GBP and AED currency display
+- Light/dark appearance
+- JSON backup/restore and CSV export
+- Responsive layout and installable PWA shell
 
-## Publish on GitHub Pages
-1. Upload the **contents** of this folder to the root of your GitHub repository.
-2. Keep `index.html`, `style.css`, `app.js`, `manifest.json` and `service-worker.js` in the repository root.
-3. Keep the two PNG icons inside a folder named `icons`.
-4. In GitHub, open **Settings → Pages**.
-5. Under Build and deployment, choose **Deploy from a branch**, select `main` and `/(root)`, then Save.
-6. Wait for GitHub Pages to publish, then open the Pages URL shown there.
+## Publish
+Upload all files in this folder to the root of a GitHub repository. Keep the two icon PNG files in the same root folder. In GitHub, open Settings → Pages → Deploy from a branch → `main` → `/(root)` → Save.
 
-## Data and privacy
-This starter stores records in browser localStorage on the current device/browser. It does not connect to banks or send transaction data to a server. Clearing browser storage can erase records. Download backups regularly. Do not enter bank passwords, card numbers or other sensitive credentials.
-
-## Notes
-- HTTPS hosting is needed for service-worker and PWA installation features; GitHub Pages provides HTTPS.
-- The app is a manual tracker, not a bank-connected financial service.
-- Review third-party font/network usage and any applicable hosting terms before public or commercial release.
+## Privacy
+Transactions are stored in browser localStorage on the current device/browser. There is no bank connection, account login or cloud sync. Export backups regularly. Clearing browser data can erase entries.
