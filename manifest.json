@@ -1,12 +1,10 @@
 {
-  "name": "ShownSaves \u2014 Personal Money Planner",
+  "name": "ShownSaves",
   "short_name": "ShownSaves",
-  "description": "An independent personal money planner.",
   "start_url": "./",
-  "scope": "./",
   "display": "standalone",
-  "background_color": "#f4f6f2",
-  "theme_color": "#14251d",
+  "background_color": "#0c1524",
+  "theme_color": "#0c1524",
   "icons": [
     {
       "src": "icon-192.png",
