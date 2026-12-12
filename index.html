@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1425"><title>ShownSaves — Personal Money Planner</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">S</div><div><strong>ShownSaves</strong><small>PERSONAL FINANCE</small></div></div>
+    <nav id="nav">
+      <button class="nav-item active" data-page="overview">◫ <span>Overview</span></button>
+      <button class="nav-item" data-page="transactions">↕ <span>Transactions</span></button>
+      <button class="nav-item" data-page="budgets">▤ <span>Budgets</span></button>
+      <button class="nav-item" data-page="goals">◎ <span>Savings goals</span></button>
+      <button class="nav-item" data-page="reports">▥ <span>Reports</span></button>
+      <button class="nav-item" data-page="settings">⚙ <span>Settings & data</span></button>
+    </nav>
+    <div class="sidebar-note"><span class="dot"></span> Your finances, organised.<small>Data stays on this device.</small></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><p class="eyebrow" id="todayLabel">PERSONAL FINANCE</p><h1 id="pageTitle">Overview</h1></div><button class="primary" id="quickAdd">＋ Add transaction</button></header>
+    <section class="page active" id="page-overview">
+      <div class="welcome"><div><p class="eyebrow">YOUR MONEY AT A GLANCE</p><h2>Make every rupee count.</h2><p>See where you stand and plan your next step.</p></div><div class="welcome-icon">↗</div></div>
+      <div class="stats-grid">
+        <article class="stat-card balance"><span>Total balance</span><strong id="totalBalance">₹0</strong><small>Income minus expenses</small></article>
+        <article class="stat-card"><span>Income this month</span><strong id="monthIncome">₹0</strong><small class="positive">Money received</small></article>
+        <article class="stat-card"><span>Expenses this month</span><strong id="monthExpense">₹0</strong><small class="muted">Money spent</small></article>
+        <article class="stat-card"><span>Monthly savings</span><strong id="monthSavings">₹0</strong><small class="positive">Income − expenses</small></article>
+      </div>
+      <div class="content-grid">
+        <article class="panel"><div class="panel-head"><div><p class="eyebrow">CASH FLOW</p><h3>Monthly activity</h3></div><span class="pill">This month</span></div><div id="cashFlow" class="bar-chart"></div></article>
+        <article class="panel"><div class="panel-head"><div><p class="eyebrow">YOUR PLAN</p><h3>Budget progress</h3></div><button class="text-button" data-goto="budgets">View all →</button></div><div id="budgetPreview" class="stack-list"></div></article>
+      </div>
+      <article class="panel recent-panel"><div class="panel-head"><div><p class="eyebrow">LATEST ACTIVITY</p><h3>Recent transactions</h3></div><button class="text-button" data-goto="transactions">See all →</button></div><div id="recentList"></div></article>
+    </section>
+    <section class="page" id="page-transactions">
+      <div class="toolbar"><input id="transactionSearch" placeholder="Search transactions…" aria-label="Search transactions"><select id="typeFilter"><option value="all">All types</option><option value="income">Income</option><option value="expense">Expenses</option></select><button class="primary" id="addFromTransactions">＋ Add new</button></div>
+      <article class="panel"><div class="panel-head"><div><p class="eyebrow">YOUR RECORDS</p><h3>All transactions</h3></div><span class="pill" id="transactionCount">0 records</span></div><div id="transactionList"></div></article>
+    </section>
+    <section class="page" id="page-budgets">
+      <div class="section-intro"><div><p class="eyebrow">SPEND WITH INTENTION</p><h2>Monthly budgets</h2><p>Set a limit for each category and keep track of your spending.</p></div><button class="primary" id="addBudget">＋ Create budget</button></div>
+      <div id="budgetList" class="budget-grid"></div>
+    </section>
+    <section class="page" id="page-goals">
+      <div class="section-intro"><div><p class="eyebrow">SMALL STEPS, BIG PLANS</p><h2>Savings goals</h2><p>Give your savings a purpose and track your progress.</p></div><button class="primary" id="addGoal">＋ New goal</button></div>
+      <div id="goalList" class="goal-grid"></div>
+    </section>
+    <section class="page" id="page-reports">
+      <div class="section-intro"><div><p class="eyebrow">UNDERSTAND YOUR HABITS</p><h2>Reports & insights</h2><p>A simple summary of your recorded financial activity.</p></div><select id="reportPeriod"><option value="month">This month</option><option value="all">All time</option></select></div>
+      <div class="stats-grid report-stats"><article class="stat-card"><span>Total income</span><strong id="reportIncome">₹0</strong></article><article class="stat-card"><span>Total expenses</span><strong id="reportExpense">₹0</strong></article><article class="stat-card"><span>Net savings</span><strong id="reportNet">₹0</strong></article></div>
+      <div class="content-grid"><article class="panel"><div class="panel-head"><div><p class="eyebrow">SPENDING BREAKDOWN</p><h3>By category</h3></div></div><div id="categoryReport" class="stack-list"></div></article><article class="panel"><div class="panel-head"><div><p class="eyebrow">MONTHLY TREND</p><h3>Income vs expenses</h3></div></div><div id="reportChart" class="bar-chart"></div></article></div>
+    </section>
+    <section class="page" id="page-settings">
+      <div class="section-intro"><div><p class="eyebrow">YOUR PREFERENCES</p><h2>Settings & data</h2><p>Choose how ShownSaves displays amounts and manage your records.</p></div></div>
+      <article class="panel settings-panel"><h3>Preferences</h3><label class="field">Currency<select id="currency"><option value="INR">Indian Rupee (₹)</option><option value="USD">US Dollar ($)</option><option value="EUR">Euro (€)</option><option value="GBP">British Pound (£)</option><option value="AED">UAE Dirham (د.إ)</option></select></label><button class="primary" id="saveSettings">Save preferences</button></article>
+      <article class="panel settings-panel"><h3>Backup & restore</h3><p class="muted">Export a backup to keep a copy of your data, or restore a previously exported ShownSaves backup.</p><div class="button-row"><button class="secondary" id="exportData">↓ Export backup</button><label class="secondary file-button">↑ Import backup<input type="file" id="importData" accept="application/json"></label><button class="secondary" id="exportCsv">↓ Export transactions CSV</button></div></article>
+      <article class="panel settings-panel"><h3>About ShownSaves</h3><p class="muted">An independently built personal money planner. Your entries are stored locally in this browser on this device. This starter version does not connect to a bank or financial institution.</p><p class="tiny muted">Keep your device secure and make regular backups. Clearing browser data may remove locally stored records.</p></article>
+    </section>
+  </main>
+</div>
+<dialog id="transactionDialog"><form method="dialog" id="transactionForm"><div class="dialog-head"><div><p class="eyebrow">RECORD YOUR ACTIVITY</p><h2 id="transactionDialogTitle">Add transaction</h2></div><button class="close" value="cancel" aria-label="Close">×</button></div><input type="hidden" id="transactionId"><div class="form-grid"><label class="field">Type<select id="entryType"><option value="expense">Expense</option><option value="income">Income</option></select></label><label class="field">Amount<input id="entryAmount" type="number" min="0.01" step="0.01" placeholder="0.00" required></label><label class="field full">Description<input id="entryDescription" maxlength="70" placeholder="e.g. Groceries, pocket money" required></label><label class="field">Category<select id="entryCategory"></select></label><label class="field">Date<input id="entryDate" type="date" required></label></div><div class="dialog-actions"><button class="secondary" value="cancel">Cancel</button><button class="primary" id="saveTransaction" value="default">Save transaction</button></div></form></dialog>
+<dialog id="budgetDialog"><form method="dialog" id="budgetForm"><div class="dialog-head"><div><p class="eyebrow">PLAN AHEAD</p><h2>Create budget</h2></div><button class="close" value="cancel">×</button></div><label class="field">Category<select id="budgetCategory"></select></label><label class="field">Monthly limit<input id="budgetAmount" type="number" min="0.01" step="0.01" required placeholder="0.00"></label><div class="dialog-actions"><button class="secondary" value="cancel">Cancel</button><button class="primary" id="saveBudget" value="default">Save budget</button></div></form></dialog>
+<dialog id="goalDialog"><form method="dialog" id="goalForm"><div class="dialog-head"><div><p class="eyebrow">MAKE IT HAPPEN</p><h2 id="goalDialogTitle">New savings goal</h2></div><button class="close" value="cancel">×</button></div><input type="hidden" id="goalId"><label class="field">Goal name<input id="goalName" maxlength="50" required placeholder="e.g. New laptop"></label><div class="form-grid"><label class="field">Target amount<input id="goalTarget" type="number" min="0.01" step="0.01" required></label><label class="field">Saved so far<input id="goalSaved" type="number" min="0" step="0.01" value="0" required></label></div><div class="dialog-actions"><button class="secondary" value="cancel">Cancel</button><button class="primary" id="saveGoal" value="default">Save goal</button></div></form></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body></html>
